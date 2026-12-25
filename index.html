@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Olusegun Motors | Luxury & Verified Cars in Ipaja, Lagos</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <header>
+    <div class="logo">OLUSEGUN <span>MOTORS</span></div>
+    <button class="menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle Menu">☰</button>
+    <nav class="nav-links" id="nav-links">
+      <a href="#home" onclick="closeMobileMenu()">Home</a>
+      <a href="#inventory" onclick="closeMobileMenu()">Cars (21)</a>
+      <a href="#request-car" onclick="closeMobileMenu()">Request a Car</a>
+      <a href="#book-inspection" onclick="closeMobileMenu()">Book Inspection</a>
+      <a href="#swap" onclick="closeMobileMenu()">Car Swap</a>
+      <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors,%20I%20would%20like%20to%20make%20an%20inquiry." target="_blank" class="top-wa">WhatsApp Us</a>
+    </nav>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="hero-text">
+      <span class="hero-tag">VERIFIED DEALERSHIP • IPAJA, LAGOS</span>
+      <h1>Arrive With Your Confidence</h1>
+      <p>Welcome to <strong>Olusegun Motors</strong>. We deal in clean, accident-free Foreign Used (Tokunbo) and Nigerian Used luxury vehicles with 100% verified Nigerian Customs duty papers and honest pricing.</p>
+      <div class="hero-stats">
+        <div><strong>21+</strong><span>Cars Ready</span></div>
+        <div><strong>100%</strong><span>Verified Duty</span></div>
+        <div><strong>48hr</strong><span>Custom Sourcing</span></div>
+      </div>
+      <div class="hero-btns">
+        <a href="#inventory" class="gold-btn">Browse All 21 Cars</a>
+        <a href="#request-car" class="outline-btn">Request Any Car</a>
+      </div>
+    </div>
+    <div class="hero-img">
+      <img id="hero-escalade" src="./images/Escalade-front .jpg.jpg" alt="Cadillac Escalade">
+      <div class="hero-caption">Featured Luxury: <strong>Cadillac Escalade</strong> • Available in Ipaja, Lagos</div>
+    </div>
+  </section>
+
+  <div class="filter-bar" id="inventory">
+    <select id="brand-filter" onchange="filterCars()">
+      <option value="All">All Car Brands (21)</option>
+      <option value="Toyota">Toyota</option>
+      <option value="Lexus">Lexus</option>
+      <option value="Mercedes-Benz">Mercedes-Benz</option>
+      <option value="Honda">Honda</option>
+      <option value="Hyundai">Hyundai</option>
+      <option value="Cadillac">Cadillac</option>
+    </select>
+    <select id="price-filter" onchange="filterCars()">
+      <option value="All">All Budgets (₦)</option>
+      <option value="under25">Under ₦25,000,000</option>
+      <option value="25to50">₦25,000,000 – ₦50,000,000</option>
+      <option value="over50">Above ₦50,000,000</option>
+    </select>
+    <input type="text" id="search-input" onkeyup="filterCars()" placeholder="Search car (e.g. Camry, RX 350, Sienna, Brabus)...">
+    <button type="button" id="fav-filter-btn" class="fav-filter-btn" onclick="toggleFavFilter()">♥ Saved (<span id="fav-count">0</span>)</button>
+  </div>
+
+  <div class="section-title">
+    <h2>Available <span>Vehicles</span></h2>
+    <p>Tick <strong>Compare</strong> on up to 3 cars to compare side-by-side, or click <strong>♥</strong> to save your favorites</p>
+  </div>
+
+  <div id="car-grid">
+
+    <!-- ================= CAR 1: HONDA ACCORD TOURING ================= -->
+    <div class="car-card" data-id="1" data-brand="Honda" data-price="24500000" data-name="honda accord touring" data-prefix="Accord Touring" data-title="Honda Accord Touring" data-pricestr="₦24,500,000" data-cond="Foreign Used" data-highlights="2.0L Turbo • Sunroof • Leather Interior">
+      <div class="img-box">
+        <img id="car-img-1" src="./images/Accord Touring-front .jpg.jpg" alt="Honda Accord Touring" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 1)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-1', 'Accord Touring', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-1', 'Accord Touring', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-1', 'Accord Touring', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-1', 'Accord Touring', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Honda Accord Touring</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 1)"> Compare</label>
+          </div>
+          <p class="specs">2.0L Turbo • Sunroof • Leather Interior</p>
+          <p class="price">₦24,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Honda%20Accord%20Touring%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A624%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 2: MERCEDES-BENZ AMG GLE COUPE ================= -->
+    <div class="car-card" data-id="2" data-brand="Mercedes-Benz" data-price="115000000" data-name="mercedes-benz amg gle coupe" data-prefix="AMG" data-title="Mercedes-Benz AMG GLE Coupe" data-pricestr="₦115,000,000" data-cond="Foreign Used" data-highlights="Biturbo V6 • Panoramic Roof • Burmester Sound">
+      <div class="img-box">
+        <img id="car-img-2" src="./images/AMG-front .jpg.jpg" alt="Mercedes-Benz AMG GLE Coupe" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 2)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-2', 'AMG', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-2', 'AMG', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-2', 'AMG', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-2', 'AMG', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Mercedes-Benz AMG GLE Coupe</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 2)"> Compare</label>
+          </div>
+          <p class="specs">Biturbo V6 • Panoramic Roof • Burmester Sound</p>
+          <p class="price">₦115,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Mercedes-Benz%20AMG%20GLE%20Coupe%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A6115%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 3: TOYOTA CAMRY XSE ================= -->
+    <div class="car-card" data-id="3" data-brand="Toyota" data-price="29500000" data-name="toyota camry xse" data-prefix="Camry XSE" data-title="Toyota Camry XSE" data-pricestr="₦29,500,000" data-cond="Foreign Used" data-highlights="Panoramic Roof • Red/Black Leather • Sport Trim">
+      <div class="img-box">
+        <img id="car-img-3" src="./images/Camry XSE-front .jpg.jpg" alt="Toyota Camry XSE" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 3)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-3', 'Camry XSE', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-3', 'Camry XSE', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-3', 'Camry XSE', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-3', 'Camry XSE', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Toyota Camry XSE</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 3)"> Compare</label>
+          </div>
+          <p class="specs">Panoramic Roof • Red/Black Leather • Sport Trim</p>
+          <p class="price">₦29,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Toyota%20Camry%20XSE%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A629%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 4: HONDA CIVIC ================= -->
+    <div class="car-card" data-id="4" data-brand="Honda" data-price="18500000" data-name="honda civic" data-prefix="Civic" data-title="Honda Civic" data-pricestr="₦18,500,000" data-cond="Foreign Used" data-highlights="Fuel Efficient • Apple CarPlay • Reverse Cam">
+      <div class="img-box">
+        <img id="car-img-4" src="./images/Civic-front .jpg.jpg" alt="Honda Civic" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 4)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-4', 'Civic', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-4', 'Civic', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-4', 'Civic', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-4', 'Civic', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Honda Civic</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 4)"> Compare</label>
+          </div>
+          <p class="specs">Fuel Efficient • Apple CarPlay • Reverse Cam</p>
+          <p class="price">₦18,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Honda%20Civic%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A618%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 5: TOYOTA COROLLA ================= -->
+    <div class="car-card" data-id="5" data-brand="Toyota" data-price="17800000" data-name="toyota corolla" data-prefix="Corolla" data-title="Toyota Corolla" data-pricestr="₦17,800,000" data-cond="Foreign Used" data-highlights="Super Fuel Economy • Chilling AC • Untouched Engine">
+      <div class="img-box">
+        <img id="car-img-5" src="./images/Corolla-front .jpg.jpg" alt="Toyota Corolla" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 5)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-5', 'Corolla', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-5', 'Corolla', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-5', 'Corolla', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-5', 'Corolla', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Toyota Corolla</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 5)"> Compare</label>
+          </div>
+          <p class="specs">Super Fuel Economy • Chilling AC • Untouched Engine</p>
+          <p class="price">₦17,800,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Toyota%20Corolla%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A617%2C800%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 6: HONDA CR-V ================= -->
+    <div class="car-card" data-id="6" data-brand="Honda" data-price="23000000" data-name="honda cr-v" data-prefix="CR-V" data-title="Honda CR-V" data-pricestr="₦23,000,000" data-cond="Foreign Used" data-highlights="Spacious SUV • Push Start • Blind Spot Monitor">
+      <div class="img-box">
+        <img id="car-img-6" src="./images/CR-V-front .jpg.jpg" alt="Honda CR-V" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 6)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-6', 'CR-V', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-6', 'CR-V', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-6', 'CR-V', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-6', 'CR-V', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Honda CR-V</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 6)"> Compare</label>
+          </div>
+          <p class="specs">Spacious SUV • Push Start • Blind Spot Monitor</p>
+          <p class="price">₦23,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Honda%20CR-V%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A623%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 7: MERCEDES-BENZ E-CLASS E350 ================= -->
+    <div class="car-card" data-id="7" data-brand="Mercedes-Benz" data-price="24000000" data-name="mercedes-benz e-class e350" data-prefix="E-Class E350" data-title="Mercedes-Benz E-Class E350" data-pricestr="₦24,000,000" data-cond="Foreign Used" data-highlights="V6 Engine • Executive Luxury • Ambient Lighting">
+      <div class="img-box">
+        <img id="car-img-7" src="./images/E-Class E350-front .jpg.jpg" alt="Mercedes-Benz E-Class E350" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 7)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-7', 'E-Class E350', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-7', 'E-Class E350', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-7', 'E-Class E350', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-7', 'E-Class E350', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Mercedes-Benz E-Class E350</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 7)"> Compare</label>
+          </div>
+          <p class="specs">V6 Engine • Executive Luxury • Ambient Lighting</p>
+          <p class="price">₦24,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Mercedes-Benz%20E-Class%20E350%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A624%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 8: LEXUS ES 350 ================= -->
+    <div class="car-card" data-id="8" data-brand="Lexus" data-price="22500000" data-name="lexus es 350" data-prefix="ES 350" data-title="Lexus ES 350" data-pricestr="₦22,500,000" data-cond="Foreign Used" data-highlights="Ultra-Smooth Ride • Ventilated Seats • Mark Levinson">
+      <div class="img-box">
+        <img id="car-img-8" src="./images/ES 350-front .jpg.jpg" alt="Lexus ES 350" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 8)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-8', 'ES 350', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-8', 'ES 350', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-8', 'ES 350', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-8', 'ES 350', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Lexus ES 350</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 8)"> Compare</label>
+          </div>
+          <p class="specs">Ultra-Smooth Ride • Ventilated Seats • Mark Levinson</p>
+          <p class="price">₦22,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Lexus%20ES%20350%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A622%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 9: CADILLAC ESCALADE ================= -->
+    <div class="car-card" data-id="9" data-brand="Cadillac" data-price="135000000" data-name="cadillac escalade" data-prefix="Escalade" data-title="Cadillac Escalade" data-pricestr="₦135,000,000" data-cond="Foreign Used" data-highlights="6.2L V8 • 3-Row VIP Captain Chairs • Rear Entertainment">
+      <div class="img-box">
+        <img id="car-img-9" src="./images/Escalade-front .jpg.jpg" alt="Cadillac Escalade" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 9)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-9', 'Escalade', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-9', 'Escalade', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-9', 'Escalade', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-9', 'Escalade', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Cadillac Escalade</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 9)"> Compare</label>
+          </div>
+          <p class="specs">6.2L V8 • 3-Row VIP Captain Chairs • Rear Entertainment</p>
+          <p class="price">₦135,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Cadillac%20Escalade%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A6135%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 10: MERCEDES-BENZ GLE 350 ================= -->
+    <div class="car-card" data-id="10" data-brand="Mercedes-Benz" data-price="58000000" data-name="mercedes-benz gle 350" data-prefix="GLE 350" data-title="Mercedes-Benz GLE 350" data-pricestr="₦58,000,000" data-cond="Foreign Used" data-highlights="4MATIC AWD • Navigation • Power Tailgate">
+      <div class="img-box">
+        <img id="car-img-10" src="./images/GLE 350-front .jpg.jpg" alt="Mercedes-Benz GLE 350" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 10)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-10', 'GLE 350', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-10', 'GLE 350', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-10', 'GLE 350', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-10', 'GLE 350', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Mercedes-Benz GLE 350</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 10)"> Compare</label>
+          </div>
+          <p class="specs">4MATIC AWD • Navigation • Power Tailgate</p>
+          <p class="price">₦58,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Mercedes-Benz%20GLE%20350%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A658%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 11: MERCEDES-BENZ G-WAGON BRABUS ================= -->
+    <div class="car-card" data-id="11" data-brand="Mercedes-Benz" data-price="380000000" data-name="mercedes-benz g-wagon brabus" data-prefix="GWAGON BRABUS" data-title="Mercedes-Benz G-Wagon Brabus" data-pricestr="₦380,000,000" data-cond="Foreign Used" data-highlights="Brabus Widestar Kit • V8 Biturbo • Forged Wheels">
+      <div class="img-box">
+        <img id="car-img-11" src="./images/GWAGON BRABUS-front .jpg.jpg" alt="Mercedes-Benz G-Wagon Brabus" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 11)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-11', 'GWAGON BRABUS', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-11', 'GWAGON BRABUS', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-11', 'GWAGON BRABUS', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-11', 'GWAGON BRABUS', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Mercedes-Benz G-Wagon Brabus</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 11)"> Compare</label>
+          </div>
+          <p class="specs">Brabus Widestar Kit • V8 Biturbo • Forged Wheels</p>
+          <p class="price">₦380,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Mercedes-Benz%20G-Wagon%20Brabus%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A6380%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 12: LEXUS GX 460 ================= -->
+    <div class="car-card" data-id="12" data-brand="Lexus" data-price="62000000" data-name="lexus gx 460" data-prefix="GX 460" data-title="Lexus GX 460" data-pricestr="₦62,000,000" data-cond="Foreign Used" data-highlights="4.6L V8 4WD • 3-Row Luxury SUV • Rugged & Clean">
+      <div class="img-box">
+        <img id="car-img-12" src="./images/GX 460-front .jpg.jpg" alt="Lexus GX 460" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 12)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-12', 'GX 460', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-12', 'GX 460', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-12', 'GX 460', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-12', 'GX 460', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Lexus GX 460</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 12)"> Compare</label>
+          </div>
+          <p class="specs">4.6L V8 4WD • 3-Row Luxury SUV • Rugged & Clean</p>
+          <p class="price">₦62,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Lexus%20GX%20460%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A662%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 13: TOYOTA HIGHLANDER ================= -->
+    <div class="car-card" data-id="13" data-brand="Toyota" data-price="34500000" data-name="toyota highlander" data-prefix="Highlander" data-title="Toyota Highlander" data-pricestr="₦34,500,000" data-cond="Foreign Used" data-highlights="V6 3-Row Family SUV • Reverse Cam • Chilling Dual AC">
+      <div class="img-box">
+        <img id="car-img-13" src="./images/Highlander-front .jpg.jpg" alt="Toyota Highlander" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 13)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-13', 'Highlander', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-13', 'Highlander', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-13', 'Highlander', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-13', 'Highlander', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Toyota Highlander</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 13)"> Compare</label>
+          </div>
+          <p class="specs">V6 3-Row Family SUV • Reverse Cam • Chilling Dual AC</p>
+          <p class="price">₦34,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Toyota%20Highlander%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A634%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 14: TOYOTA LAND CRUISER PRADO ================= -->
+    <div class="car-card" data-id="14" data-brand="Toyota" data-price="68000000" data-name="toyota land cruiser prado" data-prefix="Land Cruiser Prado" data-title="Toyota Land Cruiser Prado" data-pricestr="₦68,000,000" data-cond="Foreign Used" data-highlights="Full-Time 4WD • Refrigerator Box • Executive SUV">
+      <div class="img-box">
+        <img id="car-img-14" src="./images/Land Cruiser Prado-front .jpg.jpg" alt="Toyota Land Cruiser Prado" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 14)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-14', 'Land Cruiser Prado', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-14', 'Land Cruiser Prado', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-14', 'Land Cruiser Prado', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-14', 'Land Cruiser Prado', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Toyota Land Cruiser Prado</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 14)"> Compare</label>
+          </div>
+          <p class="specs">Full-Time 4WD • Refrigerator Box • Executive SUV</p>
+          <p class="price">₦68,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Toyota%20Land%20Cruiser%20Prado%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A668%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 15: LEXUS LX 570 ================= -->
+    <div class="car-card" data-id="15" data-brand="Lexus" data-price="88000000" data-name="lexus lx 570" data-prefix="LX 570" data-title="Lexus LX 570" data-pricestr="₦88,000,000" data-cond="Foreign Used" data-highlights="5.7L V8 • Hydraulic Suspension • VIP Interior">
+      <div class="img-box">
+        <img id="car-img-15" src="./images/LX 570-front .jpg.jpg" alt="Lexus LX 570" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 15)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-15', 'LX 570', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-15', 'LX 570', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-15', 'LX 570', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-15', 'LX 570', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Lexus LX 570</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 15)"> Compare</label>
+          </div>
+          <p class="specs">5.7L V8 • Hydraulic Suspension • VIP Interior</p>
+          <p class="price">₦88,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Lexus%20LX%20570%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A688%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 16: HYUNDAI PALISADE ================= -->
+    <div class="car-card" data-id="16" data-brand="Hyundai" data-price="48000000" data-name="hyundai palisade" data-prefix="Palisade" data-title="Hyundai Palisade" data-pricestr="₦48,000,000" data-cond="Foreign Used" data-highlights="Calligraphy Trim • 3-Row Captain Seats • Dual Sunroof">
+      <div class="img-box">
+        <img id="car-img-16" src="./images/Palisade-front .jpg.jpg" alt="Hyundai Palisade" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 16)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-16', 'Palisade', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-16', 'Palisade', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-16', 'Palisade', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-16', 'Palisade', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Hyundai Palisade</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 16)"> Compare</label>
+          </div>
+          <p class="specs">Calligraphy Trim • 3-Row Captain Seats • Dual Sunroof</p>
+          <p class="price">₦48,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Hyundai%20Palisade%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A648%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 17: TOYOTA RAV4 ================= -->
+    <div class="car-card" data-id="17" data-brand="Toyota" data-price="26500000" data-name="toyota rav4" data-prefix="RAV4" data-title="Toyota RAV4" data-pricestr="₦26,500,000" data-cond="Foreign Used" data-highlights="Compact AWD SUV • Lane Assist • Low Mileage">
+      <div class="img-box">
+        <img id="car-img-17" src="./images/RAV4-front .jpg.jpg" alt="Toyota RAV4" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 17)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-17', 'RAV4', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-17', 'RAV4', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-17', 'RAV4', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-17', 'RAV4', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Toyota RAV4</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 17)"> Compare</label>
+          </div>
+          <p class="specs">Compact AWD SUV • Lane Assist • Low Mileage</p>
+          <p class="price">₦26,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Toyota%20RAV4%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A626%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 18: LEXUS RX 350 ================= -->
+    <div class="car-card" data-id="18" data-brand="Lexus" data-price="36000000" data-name="lexus rx 350" data-prefix="RX 350" data-title="Lexus RX 350" data-pricestr="₦36,000,000" data-cond="Foreign Used" data-highlights="3.5L V6 • Panoramic Roof • Lagos Favorite SUV">
+      <div class="img-box">
+        <img id="car-img-18" src="./images/RX 350-front .jpg.jpg" alt="Lexus RX 350" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 18)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-18', 'RX 350', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-18', 'RX 350', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-18', 'RX 350', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-18', 'RX 350', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Lexus RX 350</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 18)"> Compare</label>
+          </div>
+          <p class="specs">3.5L V6 • Panoramic Roof • Lagos Favorite SUV</p>
+          <p class="price">₦36,000,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Lexus%20RX%20350%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A636%2C000%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 19: HYUNDAI SANTA FE ================= -->
+    <div class="car-card" data-id="19" data-brand="Hyundai" data-price="18500000" data-name="hyundai santa fe" data-prefix="Santa Fe" data-title="Hyundai Santa Fe" data-pricestr="₦18,500,000" data-cond="Foreign Used" data-highlights="Clean Interior • Smooth Transmission • Great Value">
+      <div class="img-box">
+        <img id="car-img-19" src="./images/Santa Fe-front .jpg.jpg" alt="Hyundai Santa Fe" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 19)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-19', 'Santa Fe', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-19', 'Santa Fe', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-19', 'Santa Fe', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-19', 'Santa Fe', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Hyundai Santa Fe</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 19)"> Compare</label>
+          </div>
+          <p class="specs">Clean Interior • Smooth Transmission • Great Value</p>
+          <p class="price">₦18,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Hyundai%20Santa%20Fe%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A618%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 20: HYUNDAI TUCSON ================= -->
+    <div class="car-card" data-id="20" data-brand="Hyundai" data-price="19500000" data-name="hyundai tucson" data-prefix="Tucson" data-title="Hyundai Tucson" data-pricestr="₦19,500,000" data-cond="Foreign Used" data-highlights="Compact Crossover • Touch Screen • Clean Duty">
+      <div class="img-box">
+        <img id="car-img-20" src="./images/Tucson-front .jpg.jpg" alt="Hyundai Tucson" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 20)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-20', 'Tucson', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-20', 'Tucson', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-20', 'Tucson', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-20', 'Tucson', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Hyundai Tucson</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 20)"> Compare</label>
+          </div>
+          <p class="specs">Compact Crossover • Touch Screen • Clean Duty</p>
+          <p class="price">₦19,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Hyundai%20Tucson%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A619%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= CAR 21: TOYOTA VENZA ================= -->
+    <div class="car-card" data-id="21" data-brand="Toyota" data-price="23500000" data-name="toyota venza" data-prefix="Venza" data-title="Toyota Venza" data-pricestr="₦23,500,000" data-cond="Foreign Used" data-highlights="Panoramic Glass Roof • V6 Power • Sleek Crossover">
+      <div class="img-box">
+        <img id="car-img-21" src="./images/Venza-front .jpg.jpg" alt="Toyota Venza" onclick="openCarModal(this.closest('.car-card'))">
+        <span class="badge">Foreign Used</span>
+        <button type="button" class="fav-btn" onclick="toggleFavorite(this, 21)" title="Save to Favorites">♥</button>
+        <span class="zoom-hint" onclick="openCarModal(this.closest('.car-card'))">🔍 Full Gallery</span>
+      </div>
+      <div class="angle-bar">
+        <button type="button" class="active" onclick="switchCarAngle(this, 'car-img-21', 'Venza', 'front')">Front</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-21', 'Venza', 'back')">Back</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-21', 'Venza', 'inside')">Inside</button>
+        <button type="button" class="angle-btn" onclick="switchCarAngle(this, 'car-img-21', 'Venza', 'side')">Side</button>
+      </div>
+      <div class="card-body">
+        <div>
+          <div class="card-top-row">
+            <h3>Toyota Venza</h3>
+            <label class="compare-label"><input type="checkbox" class="compare-chk" onchange="toggleCompare(this, 21)"> Compare</label>
+          </div>
+          <p class="specs">Panoramic Glass Roof • V6 Power • Sleek Crossover</p>
+          <p class="price">₦23,500,000</p>
+        </div>
+        <div class="card-actions">
+          <button type="button" class="details-btn" onclick="openCarModal(this.closest('.car-card'))">Inspect & Details</button>
+          <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors%2C%20I%20am%20interested%20in%20ordering%20the%20Toyota%20Venza%20%28Foreign%20Used%29%20listed%20at%20%E2%82%A623%2C500%2C000.%20Is%20it%20still%20available%20for%20inspection%20in%20Ipaja%2C%20Lagos%3F" target="_blank" class="wa-btn">Order on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- AUTOMATIC NO-RESULTS SOURCING BOX -->
+  <div id="no-results-box" class="no-results-box">
+    <span class="hero-tag">CUSTOM CAR SOURCING</span>
+    <h3 id="no-results-title">Can't find that exact car listed right now?</h3>
+    <p>No problem! <strong>Olusegun Motors</strong> can source any Tokunbo or clean Nigerian-used car for you within 48 hours with verified custom papers.</p>
+    <a id="no-results-wa" href="https://wa.me/2349074643712" target="_blank" class="wa-btn" style="max-width:340px;margin:16px auto 0;">Request This Car on WhatsApp</a>
+  </div>
+
+  <!-- DEDICATED CUSTOM CAR REQUEST / SOURCING SECTION -->
+  <section class="scheduler-section" id="request-car">
+    <div class="scheduler-card" style="background:#0B0F19;color:#fff;">
+      <div class="scheduler-info">
+        <span class="hero-tag">PRE-ORDER & SOURCING</span>
+        <h2 style="color:#F59E0B;">Can't Find Your Dream Car?</h2>
+        <p style="color:#CBD5E1;">Looking for a specific model, year, or color (e.g. Toyota Sienna, Ford Edge, Honda Pilot, or a specific Benz trim) that isn't listed above? Tell us what you want and your budget—we will source and inspect it for you.</p>
+        <ul class="trust-list" style="margin-top:16px;">
+          <li style="color:#F8FAFC;">Direct US / Canada Pre-Order & Lagos Sourcing</li>
+          <li style="color:#F8FAFC;">100% Verified Nigerian Customs Duty</li>
+          <li style="color:#F8FAFC;">Fast Feedback Within Hours on WhatsApp</li>
+        </ul>
+      </div>
+      <form class="scheduler-form" onsubmit="sendSourcingWhatsApp(event)">
+        <label style="color:#F59E0B;">Your Name</label>
+        <input type="text" id="req-name" required placeholder="e.g. Chief Kunle">
+
+        <label style="color:#F59E0B;">Car Make, Model & Year Needed</label>
+        <input type="text" id="req-car" required placeholder="e.g. 2016 Toyota Sienna XLE or 2020 GLE 450">
+
+        <div class="form-row">
+          <div>
+            <label style="color:#F59E0B;">Preferred Condition</label>
+            <select id="req-cond" required>
+              <option value="Foreign Used (Tokunbo)">Foreign Used (Tokunbo)</option>
+              <option value="Clean Nigerian Used">Clean Nigerian Used</option>
+              <option value="Brand New">Brand New</option>
+            </select>
+          </div>
+          <div>
+            <label style="color:#F59E0B;">Target Budget (₦)</label>
+            <input type="text" id="req-budget" required placeholder="e.g. ₦25,000,000">
+          </div>
+        </div>
+
+        <button type="submit" class="gold-btn" style="border:none;cursor:pointer;font-size:16px;margin-top:8px;text-align:center;">Send Car Request to WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- BOOK PHYSICAL INSPECTION SCHEDULER -->
+  <section class="scheduler-section" id="book-inspection">
+    <div class="scheduler-card">
+      <div class="scheduler-info">
+        <span class="hero-tag">VISIT OUR IPAJA SHOWROOM</span>
+        <h2>Book a Physical Inspection</h2>
+        <p>Want to test drive or bring your trusted mechanic to inspect a car at <strong>Olusegun Motors, Ipaja, Lagos</strong>? Pick your preferred car, date, and time below to lock in an appointment straight on WhatsApp.</p>
+        <ul class="trust-list" style="margin-top:16px;">
+          <li>Zero Inspection Fees</li>
+          <li>Instant Confirmation via WhatsApp</li>
+          <li>Original Custom Papers Available on Site</li>
+        </ul>
+      </div>
+      <form class="scheduler-form" onsubmit="sendInspectionWhatsApp(event)">
+        <label>Your Full Name</label>
+        <input type="text" id="insp-name" required placeholder="e.g. Mr. Adewale">
+
+        <label>Select Vehicle to Inspect</label>
+        <select id="insp-car" required>
+            <option value="Honda Accord Touring (₦24,500,000)">Honda Accord Touring — ₦24,500,000</option>
+            <option value="Mercedes-Benz AMG GLE Coupe (₦115,000,000)">Mercedes-Benz AMG GLE Coupe — ₦115,000,000</option>
+            <option value="Toyota Camry XSE (₦29,500,000)">Toyota Camry XSE — ₦29,500,000</option>
+            <option value="Honda Civic (₦18,500,000)">Honda Civic — ₦18,500,000</option>
+            <option value="Toyota Corolla (₦17,800,000)">Toyota Corolla — ₦17,800,000</option>
+            <option value="Honda CR-V (₦23,000,000)">Honda CR-V — ₦23,000,000</option>
+            <option value="Mercedes-Benz E-Class E350 (₦24,000,000)">Mercedes-Benz E-Class E350 — ₦24,000,000</option>
+            <option value="Lexus ES 350 (₦22,500,000)">Lexus ES 350 — ₦22,500,000</option>
+            <option value="Cadillac Escalade (₦135,000,000)">Cadillac Escalade — ₦135,000,000</option>
+            <option value="Mercedes-Benz GLE 350 (₦58,000,000)">Mercedes-Benz GLE 350 — ₦58,000,000</option>
+            <option value="Mercedes-Benz G-Wagon Brabus (₦380,000,000)">Mercedes-Benz G-Wagon Brabus — ₦380,000,000</option>
+            <option value="Lexus GX 460 (₦62,000,000)">Lexus GX 460 — ₦62,000,000</option>
+            <option value="Toyota Highlander (₦34,500,000)">Toyota Highlander — ₦34,500,000</option>
+            <option value="Toyota Land Cruiser Prado (₦68,000,000)">Toyota Land Cruiser Prado — ₦68,000,000</option>
+            <option value="Lexus LX 570 (₦88,000,000)">Lexus LX 570 — ₦88,000,000</option>
+            <option value="Hyundai Palisade (₦48,000,000)">Hyundai Palisade — ₦48,000,000</option>
+            <option value="Toyota RAV4 (₦26,500,000)">Toyota RAV4 — ₦26,500,000</option>
+            <option value="Lexus RX 350 (₦36,000,000)">Lexus RX 350 — ₦36,000,000</option>
+            <option value="Hyundai Santa Fe (₦18,500,000)">Hyundai Santa Fe — ₦18,500,000</option>
+            <option value="Hyundai Tucson (₦19,500,000)">Hyundai Tucson — ₦19,500,000</option>
+            <option value="Toyota Venza (₦23,500,000)">Toyota Venza — ₦23,500,000</option>
+        </select>
+
+        <div class="form-row">
+          <div>
+            <label>Preferred Date</label>
+            <input type="date" id="insp-date" required>
+          </div>
+          <div>
+            <label>Preferred Time</label>
+            <select id="insp-time" required>
+              <option value="10:00 AM">10:00 AM</option>
+              <option value="12:00 PM">12:00 PM</option>
+              <option value="2:00 PM">2:00 PM</option>
+              <option value="4:00 PM">4:00 PM</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="submit" class="wa-btn" style="border:none;cursor:pointer;font-size:16px;margin-top:8px;">Confirm Appointment on WhatsApp</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="banner">
+    <div class="banner-img">
+      <img id="banner-amg" src="./images/AMG-front .jpg.jpg" alt="Mercedes-Benz AMG">
+    </div>
+    <div class="banner-text">
+      <span class="hero-tag">QUALITY & TRANSPARENCY</span>
+      <h2>Good Cars, Better Decision</h2>
+      <p>Every vehicle at Olusegun Motors undergoes thorough mechanical diagnostics and Nigerian Customs duty paper verification before hitting our showroom floor in Ipaja, Lagos. Drive away with total peace of mind.</p>
+      <ul class="trust-list">
+        <li>Original Nigerian Customs Duty Papers</li>
+        <li>Bring Your Mechanic for Physical Inspection</li>
+        <li>Fast Lagos-Wide & Nationwide Delivery</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="swap-section" id="swap">
+    <div class="swap-box">
+      <div>
+        <span class="hero-tag">UPGRADE YOUR RIDE</span>
+        <h2>Want to Swap or Trade-In Your Current Car?</h2>
+        <p>Already own a clean Nigerian-used car and want to upgrade to a Tokunbo Lexus, Toyota, or Mercedes-Benz? Send us photos and details of your current car on WhatsApp for an instant valuation and top-up deal.</p>
+      </div>
+      <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors,%20I%20would%20like%20to%20swap/trade-in%20my%20current%20car%20for%20one%20of%20your%20vehicles." target="_blank" class="gold-btn">Send Car Details for Swap</a>
+    </div>
+  </section>
+
+  <section class="why-us" id="reviews">
+    <div class="section-title">
+      <h2>Happy Buyers in <span>Lagos</span></h2>
+      <p>Trusted by families, executives, and car lovers across Lagos and Nigeria</p>
+    </div>
+    <div class="pillars-grid">
+      <div class="pillar-card">
+        <div class="stars">★★★★★</div>
+        <p>"Bought my Lexus RX 350 from Olusegun Motors in Ipaja. My mechanic checked the engine and gear and gave a 100% pass. Custom papers were completely intact."</p>
+        <h4>— Engr. Tunde A., Ikeja</h4>
+      </div>
+      <div class="pillar-card">
+        <div class="stars">★★★★★</div>
+        <p>"Very honest dealership. The Toyota Camry XSE looked even cleaner in person than the photos I saw on WhatsApp. Smooth transaction from start to finish."</p>
+        <h4>— Mrs. Chidinma O., Lekki</h4>
+      </div>
+      <div class="pillar-card">
+        <div class="stars">★★★★★</div>
+        <p>"I swapped my old Accord for a Tokunbo Highlander here. Fair valuation, zero stories, and we concluded everything the same day in Lagos."</p>
+        <h4>— Alhaji Suleiman M., Festac</h4>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="footer-content">
+      <h3 class="logo">OLUSEGUN <span>MOTORS</span></h3>
+      <p><strong>Showroom Address:</strong> Ipaja, Lagos, Nigeria</p>
+      <p><strong>Phone / WhatsApp:</strong> <a href="tel:+2349074643712">09074643712</a> | <strong>Email:</strong> <a href="mailto:olusegunoyedeji1983@gmail.com">olusegunoyedeji1983@gmail.com</a></p>
+      <p class="copy">&copy; 2026 Olusegun Motors. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <!-- FLOATING COMPARE BAR -->
+  <div id="compare-bar" class="compare-bar">
+    <span id="compare-text">0 cars selected to compare</span>
+    <div>
+      <button type="button" class="gold-btn" style="padding:8px 16px;border:none;cursor:pointer;" onclick="openCompareModal()">Compare Now</button>
+      <button type="button" class="outline-btn" style="padding:6px 12px;cursor:pointer;margin-left:6px;" onclick="clearCompare()">Clear</button>
+    </div>
+  </div>
+
+  <!-- SIDE-BY-SIDE COMPARISON MODAL -->
+  <div id="compare-modal" class="modal" onclick="if(event.target===this) closeCompareModal()">
+    <div class="modal-content" style="max-width:960px;">
+      <button class="modal-close" onclick="closeCompareModal()">✕</button>
+      <h2 style="margin-bottom:16px;color:#0B0F19;">Side-by-Side <span style="color:#D97706;">Car Comparison</span></h2>
+      <div style="overflow-x:auto;" id="compare-table-wrap"></div>
+    </div>
+  </div>
+
+  <!-- FULL SCREEN INSPECTION & GALLERY MODAL -->
+  <div id="car-modal" class="modal" onclick="if(event.target===this) closeCarModal()">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeCarModal()">✕</button>
+      <div class="modal-grid">
+        <div class="modal-gallery">
+          <img id="modal-main-img" src="" alt="Car Preview">
+          <div class="modal-angles" id="modal-angles"></div>
+        </div>
+        <div class="modal-info">
+          <span class="badge" id="modal-cond" style="position:static;display:inline-block;margin-bottom:10px;"></span>
+          <h2 id="modal-title"></h2>
+          <p class="price" id="modal-price" style="font-size:26px;margin:10px 0;"></p>
+          <p id="modal-highlights" style="color:#475569;margin-bottom:16px;font-weight:600;"></p>
+          <div class="checklist">
+            <div>✓ Engine & Transmission: <strong>100% Inspected</strong></div>
+            <div>✓ AC & Electricals: <strong>Chilling & Tested</strong></div>
+            <div>✓ Custom Duty Papers: <strong>Complete & Verifiable</strong></div>
+            <div>✓ Inspection Location: <strong>Ipaja, Lagos</strong></div>
+          </div>
+          <a id="modal-wa-btn" href="#" target="_blank" class="wa-btn" style="margin-top:20px;font-size:16px;">Order / Book Inspection on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="https://wa.me/2349074643712?text=Hello%20Olusegun%20Motors,%20I%20visited%20your%20website%20and%20want%20to%20inquire%20about%20a%20car." target="_blank" class="float-wa">WhatsApp Us</a>
+
+  <script src="./script.js"></script>
+</body>
+</html>
